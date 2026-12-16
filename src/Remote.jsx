@@ -9,7 +9,7 @@ export default function Remote(){
  const qc=useQueryClient(),api=mode==='mock'?mock:rest,key=['posts',mode,cat];
  const query=useQuery({queryKey:key,queryFn:async()=>unwrap(await api.list(cat)),retry:false});
  const mutation=useMutation({
-  mutationFn:async action=>unwrap(await (action.kind==='add'?api.add(action.draft):api.like(mode==='mock'?action.post.id:action.post))),
+  mutationFn:async action=>unwrap(await (action.kind==='add'?api.add(action.draft):api.like(action.post.id))),
   onMutate:async action=>{
    await qc.cancelQueries({queryKey:key});const previous=qc.getQueryData(key);
    qc.setQueryData(key,rows=>{
