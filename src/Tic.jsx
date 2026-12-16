@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+export function winner(s){for(const [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(s[a]&&s[a]===s[b]&&s[a]===s[c])return s[a];return null;}
+function Square({value,onClick}){return <button style={{height:64,width:64,fontSize:24}} onClick={onClick}>{value||'·'}</button>}
+function Board({s,play}){return <div style={{display:'grid',gridTemplateColumns:'repeat(3,64px)',gap:6}}>{s.map((v,i)=><Square key={i} value={v} onClick={()=>play(i)}/>)}</div>}
+export default function Game(){const [history,setHistory]=useState([Array(9).fill(null)]);const [step,setStep]=useState(0);const s=history[step],win=winner(s),turn=step%2?'O':'X';function play(i){if(win||s[i])return;const next=[...s];next[i]=turn;setHistory([...history.slice(0,step+1),next]);setStep(step+1)}return <section><h2>井字棋 · 状态提升</h2><p>{win?'获胜：'+win:s.every(Boolean)?'平局':'下一位：'+turn}</p><Board s={s} play={play}/><div className="actions">{history.map((_,i)=><button key={i} onClick={()=>setStep(i)}>回到 {i}</button>)}</div></section>}
