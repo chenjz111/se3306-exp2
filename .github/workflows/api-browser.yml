@@ -1,0 +1,50 @@
+name: API and browser acceptance
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install && node --test tests/api.test.js && npm run build
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/react.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ && break; sleep 1; done
+          mkdir -p evidence
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';import assert from 'node:assert/strict';
+          const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});
+          try{
+            await p.goto('http://127.0.0.1:4173/');
+            await p.getByRole('button',{name:'Query',exact:true}).click();
+            await p.getByLabel('数据来源').selectOption('mock');
+            await p.getByRole('button',{name:'赞 0',exact:true}).first().waitFor();
+            await p.getByLabel('标题',{exact:true}).fill('乐观发布成功');
+            await p.getByLabel('正文',{exact:true}).fill('接口信封测试');
+            await p.getByRole('button',{name:'发布远程文章'}).click();
+            await p.locator('article').filter({hasText:'乐观发布成功'}).waitFor();
+            await p.getByRole('button',{name:'发布远程文章'}).waitFor({state:'visible'});
+            await p.waitForFunction(()=>!document.querySelector('form button').disabled);
+            await p.getByRole('button',{name:'模拟下一次写入失败'}).click();
+            await p.getByLabel('标题',{exact:true}).fill('应回滚的文章');
+            await p.getByLabel('正文',{exact:true}).fill('失败验证');
+            await p.getByRole('button',{name:'发布远程文章'}).click();
+            await p.locator('article').filter({hasText:'应回滚的文章'}).waitFor();
+            await p.getByRole('alert').waitFor();
+            await p.locator('article').filter({hasText:'应回滚的文章'}).waitFor({state:'detached'});
+            await p.locator('article').filter({hasText:'乐观发布成功'}).waitFor();
+            await p.screenshot({path:'evidence/rollback.png',fullPage:true});
+            await p.getByRole('button',{name:'Zustand 博客',exact:true}).click();
+            await p.getByRole('button',{name:'全部 (6)',exact:true}).waitFor();
+            await p.getByRole('button',{name:'技术 (3)',exact:true}).waitFor();
+            console.log('EXP2 SUPPLEMENT PASS envelope, optimistic create/rollback, derived counts');
+          }finally{await b.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optimistic-rollback
+          path: evidence/
