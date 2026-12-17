@@ -1,0 +1,70 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "前端组件化设计",
+      "category": "技术",
+      "summary": "从界面拆分到可复用组件",
+      "content": "从界面拆分到可复用组件。从实际案例理解框架的机制，并通过小项目验证。",
+      "publishedAt": "2026-10-01",
+      "likes": 0,
+      "views": 0,
+      "comments": []
+    },
+    {
+      "id": "2",
+      "title": "理解渲染模式",
+      "category": "技术",
+      "summary": "CSR、SSR 与 SSG 的区别",
+      "content": "CSR、SSR 与 SSG 的区别。从实际案例理解框架的机制，并通过小项目验证。",
+      "publishedAt": "2026-10-02",
+      "likes": 0,
+      "views": 0,
+      "comments": []
+    },
+    {
+      "id": "3",
+      "title": "校园学习笔记",
+      "category": "生活",
+      "summary": "记录课程实践与日常",
+      "content": "记录课程实践与日常。从实际案例理解框架的机制，并通过小项目验证。",
+      "publishedAt": "2026-10-03",
+      "likes": 0,
+      "views": 0,
+      "comments": []
+    },
+    {
+      "id": "4",
+      "title": "状态管理实践",
+      "category": "技术",
+      "summary": "状态、派生值和数据流",
+      "content": "状态、派生值和数据流。从实际案例理解框架的机制，并通过小项目验证。",
+      "publishedAt": "2026-10-04",
+      "likes": 0,
+      "views": 0,
+      "comments": []
+    },
+    {
+      "id": "5",
+      "title": "工程化部署",
+      "category": "随笔",
+      "summary": "从源码到构建产物",
+      "content": "从源码到构建产物。从实际案例理解框架的机制，并通过小项目验证。",
+      "publishedAt": "2026-10-05",
+      "likes": 0,
+      "views": 0,
+      "comments": []
+    },
+    {
+      "id": "6",
+      "title": "学习计划",
+      "category": "随笔",
+      "summary": "用小任务积累开发经验",
+      "content": "用小任务积累开发经验。从实际案例理解框架的机制，并通过小项目验证。",
+      "publishedAt": "2026-10-06",
+      "likes": 0,
+      "views": 0,
+      "comments": []
+    }
+  ]
+}

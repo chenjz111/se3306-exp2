@@ -1,0 +1,1 @@
+import React,{useState} from 'react';import Blog,{LocalBlog} from './Blog';import Remote from './Remote';export default function App(){const [i,set]=useState(0);const Page=[LocalBlog,Blog,Remote][i];return <main>{['Hook 博客','Zustand 博客','Query'].map((n,k)=><button key={n} onClick={()=>set(k)}>{n}</button>)}<Page/></main>}

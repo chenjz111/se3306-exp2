@@ -1,0 +1,1 @@
+import React,{useState} from 'react';import Tic from './Tic';import Training from './Training';import Products from './Products';export default function App(){const [i,set]=useState(0);const Page=[Tic,Training,Products][i];return <main>{['井字棋','基础训练','产品表格'].map((n,k)=><button key={n} onClick={()=>set(k)}>{n}</button>)}<Page/></main>}
